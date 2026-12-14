@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8"> 
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bad Bunny y El Apagón - Energía Solar Puertorriqueña</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -15,16 +15,15 @@
     <a href="page3.html">Adjuntas</a>
   </nav>
 
-  <!-- 1. Dark Banner Header -->
+  <!-- 1. Dark Banner Header with Image Before the Phrase -->
   <header class="page-banner">
     <h1>Bad Bunny y “El Apagón”</h1>
+    <img src="Images/banner-badbunny.jpg" alt="Bad Bunny" class="banner-img">
     <p>[Escribe aquí una frase corta sobre la música como forma de protesta.]</p>
   </header>
 
-  <!-- Main Content -->
+  <!-- 2. Split Section: Music as Protest -->
   <main class="content">
-
-    <!-- 2. Split Section: Music as Protest -->
     <section class="split-section">
       <div class="text-col">
         <h2>La Música Como Resistencia</h2>
@@ -34,42 +33,42 @@
         <img src="Images/badbunny.jpg" alt="Bad Bunny">
       </div>
     </section>
+  </main>
 
-    <!-- 3. Embedded YouTube Video -->
-    <section class="video-section">
+  <!-- 3. Full-Width Embedded YouTube Video -->
+  <section class="video-section">
+    <div class="video-header">
       <h2>El Apagón — Aquí Vive Gente</h2>
       <p>[Breve descripción del video musical y el documental de Bianca Graulau.]</p>
-      <div class="video-wrapper">
-        <!-- On YouTube, click Share -> Embed and replace YOUR_VIDEO_ID_HERE -->
-        <iframe
-          src="https://www.youtube.com/embed/YOUR_VIDEO_ID_HERE"
-          title="Bad Bunny - El Apagón - Aquí Vive Gente"
-          frameborder="0"
-          allowfullscreen>
-        </iframe>
-      </div>
-    </section>
+    </div>
+    <div class="video-wrapper">
+      <!-- Replace YOUR_VIDEO_ID_HERE with the YouTube video ID -->
+      <iframe
+        src="https://www.youtube.com/embed/YOUR_VIDEO_ID_HERE"
+        title="Bad Bunny - El Apagón - Aquí Vive Gente"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
 
-    <!-- 4. Three Resistance Cards -->
-    <section class="cards-section">
-      <h2>Temas Principales del Documental</h2>
-      <div class="cards-grid">
-        <div class="info-card">
-          <h3>LUMA y los Apagones</h3>
-          <p>[Escribe aquí sobre la privatización, las tarifas altas y las protestas contra LUMA.]</p>
-        </div>
-        <div class="info-card">
-          <h3>Ley 22 / Ley 60</h3>
-          <p>[Escribe aquí sobre los incentivos fiscales y el desplazamiento en barrios como Puerta de Tierra.]</p>
-        </div>
-        <div class="info-card">
-          <h3>Playas Públicas</h3>
-          <p>[Escribe aquí sobre las protestas para defender el acceso público a las playas.]</p>
-        </div>
+  <!-- 4. Three Resistance Cards -->
+  <section class="content cards-section">
+    <h2>Temas Principales del Documental</h2>
+    <div class="cards-grid">
+      <div class="info-card">
+        <h3>LUMA y los Apagones</h3>
+        <p>[Escribe aquí sobre la privatización, las tarifas altas y las protestas contra LUMA.]</p>
       </div>
-    </section>
-
-  </main>
+      <div class="info-card">
+        <h3>Ley 22 / Ley 60</h3>
+        <p>[Escribe aquí sobre los incentivos fiscales y el desplazamiento en barrios como Puerta de Tierra.]</p>
+      </div>
+      <div class="info-card">
+        <h3>Playas Públicas</h3>
+        <p>[Escribe aquí sobre las protestas para defender el acceso público a las playas.]</p>
+      </div>
+    </div>
+  </section>
 
 </body>
 </html>
