@@ -1,0 +1,115 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffffff;
+  color: #111111;
+  line-height: 1.6;
+}
+
+/* Navigation */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.75);
+  z-index: 100;
+}
+
+.navbar a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.navbar a.active {
+  text-decoration: underline;
+}
+
+/* Hero Scroll Container */
+.hero-scroll {
+  height: 180vh; /* Extra scroll room for the sunrise animation */
+  position: relative;
+}
+
+.hero {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background-color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.sun {
+  position: absolute;
+  left: 50%;
+  width: 320px;
+  height: 320px;
+  background-color: #ffd000;
+  border-radius: 50%;
+  transform: translate(-50%, 65vh);
+  z-index: 1;
+}
+
+.hero-title {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  font-size: 3rem;
+  text-align: center;
+  padding: 0 20px;
+}
+
+/* Main Content */
+.content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+.intro-section {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 60px;
+}
+
+.intro-section h2 {
+  margin-bottom: 12px;
+}
+
+/* Alternating Split Sections */
+.split-section {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.text-col,
+.image-col {
+  flex: 1;
+}
+
+.image-col img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Stack on smaller screens */
+@media (max-width: 700px) {
+  .split-section {
+    flex-direction: column;
+  }
+}
