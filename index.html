@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Energía Solar Puertorriqueña</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation for Multiple Pages -->
+  <nav class="navbar">
+    <a href="index.html" class="active">Inicio</a>
+    <a href="page2.html">Página 2</a>
+    <!-- Add more pages here by duplicating page2.html -->
+  </nav>
+
+  <!-- Hero Section with Scroll-Triggered Sunrise -->
+  <div class="hero-scroll" id="heroScroll">
+    <header class="hero" id="hero">
+      <div class="sun" id="sun"></div>
+      <h1 class="hero-title" id="heroTitle">Energía Solar Puertorriqueña</h1>
+    </header>
+  </div>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- Brief Editable Section -->
+    <section class="intro-section">
+      <h2>[Título breve]</h2>
+      <p>[Escribe aquí una breve introducción sobre tu proyecto.]</p>
+    </section>
+
+    <!-- Row 1: Paragraph Left, Image Right -->
+    <section class="split-section">
+      <div class="text-col">
+        <p>[Escribe aquí el primer párrafo pequeño a la izquierda.]</p>
+      </div>
+      <div class="image-col">
+        <img src="images/imagen1.jpg" alt="Descripción de imagen 1">
+      </div>
+    </section>
+
+    <!-- Row 2: Image Left, Paragraph Right -->
+    <section class="split-section">
+      <div class="image-col">
+        <img src="images/imagen2.jpg" alt="Descripción de imagen 2">
+      </div>
+      <div class="text-col">
+        <p>[Escribe aquí el segundo párrafo pequeño a la derecha.]</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Scroll Animation Script: Black -> White + Rising Yellow Sun -->
+  <script>
+    const heroScroll = document.getElementById('heroScroll');
+    const hero = document.getElementById('hero');
+    const sun = document.getElementById('sun');
+    const heroTitle = document.getElementById('heroTitle');
+
+    window.addEventListener('scroll', () => {
+      const maxScroll = heroScroll.offsetHeight - window.innerHeight;
+      const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+
+      // Background: black (0) -> white (255)
+      const bg = Math.round(progress * 255);
+      hero.style.backgroundColor = `rgb(${bg}, ${bg}, ${bg})`;
+
+      // Title text: white (255) -> black (0)
+      const text = 255 - bg;
+      heroTitle.style.color = `rgb(${text}, ${text}, ${text})`;
+
+      // Yellow sun rises from bottom (65vh) to center (0vh)
+      const sunY = 65 - (progress * 65);
+      sun.style.transform = `translate(-50%, ${sunY}vh)`;
+    });
+  </script>
+
+</body>
+</html>
