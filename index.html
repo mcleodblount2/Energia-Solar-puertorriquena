@@ -19,6 +19,7 @@
   <div class="hero-scroll" id="heroScroll">
     <header class="hero" id="hero">
       <div class="sun" id="sun"></div>
+      <img src="images/mountains.png" alt="Montañas de Puerto Rico" class="mountains" id="mountains">
       <h1 class="hero-title" id="heroTitle">Energía Solar Puertorriqueña</h1>
     </header>
   </div>
@@ -47,28 +48,33 @@
 
   <!-- Scroll Animation Script: Black -> White + Rising Yellow Sun -->
   <script>
-    const heroScroll = document.getElementById('heroScroll');
-    const hero = document.getElementById('hero');
-    const sun = document.getElementById('sun');
-    const heroTitle = document.getElementById('heroTitle');
+  const heroScroll = document.getElementById('heroScroll');
+  const hero = document.getElementById('hero');
+  const sun = document.getElementById('sun');
+  const mountains = document.getElementById('mountains');
+  const heroTitle = document.getElementById('heroTitle');
 
-    window.addEventListener('scroll', () => {
-      const maxScroll = heroScroll.offsetHeight - window.innerHeight;
-      const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+  window.addEventListener('scroll', () => {
+    const maxScroll = heroScroll.offsetHeight - window.innerHeight;
+    const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
 
-      // Background: black (0) -> white (255)
-      const bg = Math.round(progress * 255);
-      hero.style.backgroundColor = `rgb(${bg}, ${bg}, ${bg})`;
+    // Background: black -> white
+    const bg = Math.round(progress * 255);
+    hero.style.backgroundColor = `rgb(${bg}, ${bg}, ${bg})`;
 
-      // Title text: white (255) -> black (0)
-      const text = 255 - bg;
-      heroTitle.style.color = `rgb(${text}, ${text}, ${text})`;
+    // Title text: white -> dark charcoal
+    const text = Math.round(255 - progress * 238);
+    heroTitle.style.color = `rgb(${text}, ${text}, ${text})`;
 
-      // Yellow sun rises from bottom (65vh) to center (0vh)
-      const sunY = 65 - (progress * 65);
-      sun.style.transform = `translate(-50%, ${sunY}vh)`;
-    });
-  </script>
+    // Yellow sun rises from behind the mountains (50vh -> -10vh)
+    const sunY = 50 - (progress * 60);
+    sun.style.transform = `translate(-50%, ${sunY}vh)`;
 
+    // Mountains start dark (0.12) and brighten to full daylight (1.0)
+    const brightness = 0.12 + (progress * 0.88);
+    mountains.style.filter = `brightness(${brightness})`;
+  });
+</script>
+  
 </body>
 </html>
