@@ -1,74 +1,284 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bad Bunny y El Apagón - Energía Solar Puertorriqueña</title>
-  <link rel="stylesheet" href="style.css?v=3">
-</head>
-<body>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
 
-  <!-- Navigation -->
-  <nav class="navbar">
-    <a href="index.html">Casa</a>
-    <a href="page2.html" class="active">Bad Bunny</a>
-    <a href="page3.html">Adjuntas</a>
-  </nav>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-  <!-- 1. Dark Banner Header with Image Before the Phrase -->
-  <header class="page-banner">
-    <h1>Bad Bunny y “El Apagón”</h1>
-    <img src="Images/banner-badbunny.jpg" alt="Bad Bunny" class="banner-img">
-    <p>[Escribe aquí una frase corta sobre la música como forma de protesta.]</p>
-  </header>
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #ffffff;
+  color: #18181b;
+  line-height: 1.7;
+}
 
-  <!-- 2. Split Section: Music as Protest -->
-  <main class="content">
-    <section class="split-section">
-      <div class="text-col">
-        <h2>La Música Como Resistencia</h2>
-        <p>[Escribe aquí cómo Bad Bunny usó “El Apagón” para denunciar la crisis eléctrica y llevar el tema al mundo.]</p>
-      </div>
-      <div class="image-col">
-        <img src="Images/badbunny.jpg" alt="Bad Bunny">
-      </div>
-    </section>
-  </main>
+/* Navigation */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  padding: 16px 24px;
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
 
-  <!-- 3. Full-Width Embedded YouTube Video -->
-  <section class="video-section">
-    <div class="video-header">
-      <h2>El Apagón — Aquí Vive Gente</h2>
-      <p>[Breve descripción del video musical y el documental de Bianca Graulau.]</p>
-    </div>
-    <div class="video-wrapper">
-      <!-- Replace YOUR_VIDEO_ID_HERE with the YouTube video ID -->
-      <iframe
-        src="https://www.youtube.com/embed/YOUR_VIDEO_ID_HERE"
-        title="Bad Bunny - El Apagón - Aquí Vive Gente"
-        allowfullscreen>
-      </iframe>
-    </div>
-  </section>
+.navbar a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
 
-  <!-- 4. Three Resistance Cards -->
-  <section class="content cards-section">
-    <h2>Temas Principales del Documental</h2>
-    <div class="cards-grid">
-      <div class="info-card">
-        <h3>LUMA y los Apagones</h3>
-        <p>[Escribe aquí sobre la privatización, las tarifas altas y las protestas contra LUMA.]</p>
-      </div>
-      <div class="info-card">
-        <h3>Ley 22 / Ley 60</h3>
-        <p>[Escribe aquí sobre los incentivos fiscales y el desplazamiento en barrios como Puerta de Tierra.]</p>
-      </div>
-      <div class="info-card">
-        <h3>Playas Públicas</h3>
-        <p>[Escribe aquí sobre las protestas para defender el acceso público a las playas.]</p>
-      </div>
-    </div>
-  </section>
+.navbar a:hover,
+.navbar a.active {
+  color: #ffd000;
+}
 
-</body>
-</html>
+/* Hero Scroll Container (Home Page) */
+.hero-scroll {
+  height: 180vh;
+  position: relative;
+}
+
+.hero {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background-color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Layer 1: Yellow sun behind the mountains */
+.sun {
+  position: absolute;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  background-color: #ffd000;
+  border-radius: 50%;
+  box-shadow: 0 0 70px rgba(255, 208, 0, 0.45);
+  transform: translate(-50%, 50vh);
+  z-index: 1;
+}
+
+/* Layer 2: Mountains pinned to the bottom, starting dark */
+.mountains {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  max-height: 85vh;
+  object-fit: cover;
+  object-position: bottom;
+  filter: brightness(0.12);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Layer 3: Title in the sky above the mountains */
+.hero-title {
+  position: relative;
+  z-index: 3;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #ffffff;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  text-align: center;
+  padding: 0 24px;
+  margin-bottom: 18vh;
+}
+
+/* Main Content */
+.content {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+
+/* Intro Section - Small Grey Box */
+.intro-section {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 48px;
+  padding: 28px 32px;
+  background-color: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.intro-section h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.9rem;
+  margin-bottom: 10px;
+  color: #111827;
+}
+
+.intro-section p {
+  color: #4b5563;
+  font-size: 1.05rem;
+}
+
+/* Content Row */
+.split-section {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 24px;
+}
+
+/* Text Column - Small Grey Box */
+.text-col {
+  flex: 1.1;
+  background-color: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 28px 32px;
+}
+
+.text-col h2,
+.text-col h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  color: #111827;
+}
+
+.text-col p {
+  color: #374151;
+  margin-bottom: 12px;
+}
+
+.text-col p:last-child {
+  margin-bottom: 0;
+}
+
+/* Image Column */
+.image-col {
+  flex: 1;
+}
+
+.image-col img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+/* Page 2 Dark Banner */
+.page-banner {
+  background-color: #000000;
+  color: #ffffff;
+  text-align: center;
+  padding: 120px 24px 70px;
+}
+
+.page-banner h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.banner-img {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  margin: 0 auto 24px;
+  border-radius: 12px;
+}
+
+.page-banner p {
+  color: #d1d5db;
+  max-width: 650px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+
+/* Full-Width Video Section */
+.video-section {
+  width: 100%;
+  margin: 24px 0 48px;
+}
+
+.video-header {
+  max-width: 1040px;
+  margin: 0 auto 24px;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.video-header h2,
+.cards-section h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.8rem;
+  color: #111827;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.video-header p {
+  color: #4b5563;
+}
+
+.video-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #000000;
+}
+
+.video-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* 3 Resistance Cards */
+.cards-section {
+  padding-top: 24px;
+  padding-bottom: 90px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.info-card {
+  background-color: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.info-card h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.25rem;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.info-card p {
+  color: #374151;
+  font-size: 0.98rem;
+}
+
+/* Stack on smaller screens */
+@media (max-width: 768px) {
+  .split-section {
+    flex-direction: column;
+    gap: 24px;
+  }
+}
