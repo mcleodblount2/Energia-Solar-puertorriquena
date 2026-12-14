@@ -13,7 +13,9 @@ body {
   line-height: 1.7;
 }
 
-/* Navigation */
+/* =========================
+   Navigation (All Pages)
+   ========================= */
 .navbar {
   position: fixed;
   top: 0;
@@ -39,7 +41,9 @@ body {
   color: #ffd000;
 }
 
-/* Hero Scroll Container (Home Page) */
+/* =========================
+   Home Page: Sunrise Hero
+   ========================= */
 .hero-scroll {
   height: 180vh;
   position: relative;
@@ -97,14 +101,16 @@ body {
   margin-bottom: 18vh;
 }
 
-/* Main Content */
+/* =========================
+   Shared Content Layouts
+   ========================= */
 .content {
   max-width: 1040px;
   margin: 0 auto;
   padding: 64px 24px;
 }
 
-/* Intro Section - Small Grey Box */
+/* Intro Section - Grey Box */
 .intro-section {
   text-align: center;
   max-width: 720px;
@@ -127,15 +133,14 @@ body {
   font-size: 1.05rem;
 }
 
-/* Content Row */
+/* Split Row (Text + Image) */
 .split-section {
   display: flex;
   align-items: center;
   gap: 40px;
-  margin-bottom: 24px;
+  margin-bottom: 48px;
 }
 
-/* Text Column - Small Grey Box */
 .text-col {
   flex: 1.1;
   background-color: #f3f4f6;
@@ -161,7 +166,6 @@ body {
   margin-bottom: 0;
 }
 
-/* Image Column */
 .image-col {
   flex: 1;
 }
@@ -173,7 +177,9 @@ body {
   border-radius: 12px;
 }
 
-/* Page 2 Dark Banner */
+/* =========================
+   Subpage Dark Banner (Page 2 / Page 3)
+   ========================= */
 .page-banner {
   background-color: #000000;
   color: #ffffff;
@@ -204,7 +210,9 @@ body {
   font-size: 1.1rem;
 }
 
-/* Full-Width Video Section */
+/* =========================
+   Full-Width Video Section
+   ========================= */
 .video-section {
   width: 100%;
   margin: 24px 0 48px;
@@ -243,7 +251,9 @@ body {
   display: block;
 }
 
-/* 3 Resistance Cards */
+/* =========================
+   3-Column Info Cards
+   ========================= */
 .cards-section {
   padding-top: 24px;
   padding-bottom: 90px;
@@ -275,7 +285,9 @@ body {
   font-size: 0.98rem;
 }
 
-/* Stack on smaller screens */
+/* =========================
+   Mobile Responsive
+   ========================= */
 @media (max-width: 768px) {
   .split-section {
     flex-direction: column;
