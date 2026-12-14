@@ -3,78 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Energía Solar Puertorriqueña</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Adjuntas: Pueblo Solar - Energía Solar Puertorriqueña</title>
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
-  <!-- Navigation for Multiple Pages -->
+  <!-- Navigation -->
   <nav class="navbar">
-    <a href="index.html" class="active">Casa</a>
+    <a href="index.html">Casa</a>
     <a href="page2.html">Bad Bunny</a>
-    <a href="page2.html">Adjuntas</a>
+    <a href="page3.html" class="active">Adjuntas</a>
   </nav>
 
-  <!-- Hero Section with Scroll-Triggered Sunrise -->
-  <div class="hero-scroll" id="heroScroll">
-    <header class="hero" id="hero">
-      <div class="sun" id="sun"></div>
-      <img src="Images/mountains.png" alt="Montañas de Puerto Rico" class="mountains" id="mountains">
-      <h1 class="hero-title" id="heroTitle">Energía Solar Puertorriqueña</h1>
-    </header>
-  </div>
+  <!-- 1. Dark Banner Header -->
+  <header class="page-banner">
+    <h1>Adjuntas: Pueblo Solar</h1>
+    <img src="Images/adjuntas-banner.jpg" alt="Adjuntas Pueblo Solar" class="banner-img">
+    <p>[Escribe aquí una frase corta sobre la insurrección energética en las montañas de Adjuntas.]</p>
+  </header>
 
   <!-- Main Content -->
   <main class="content">
 
-    <!-- Brief Editable Section -->
-    <section class="intro-section">
-      <h2>Un Proyecto Sobre Electricidad en Puerto Rico</h2>
-      <p>Con un enfoque en el rol de Bad Bunny y el pueblo de Adjuntas.</p>
-    </section>
-
-    <!-- Row 1: Paragraph Left, Image Right -->
+    <!-- 2. Split Section 1: Text Left, Image Right -->
     <section class="split-section">
       <div class="text-col">
-        <h2>El Problema</h2>
-        <p>Tras el huracán María en 2017, el acceso a la electricidad en la isla de Puerto Rico se volvió limitado o imposible. Por muchas razones políticas, la isla antes del huracán gano la mayoría de su electricidad del productos petróleo. Cuando el huracán destruyó las plantas de energía y la red electrica, la isla sufrió el mayor apagón en la historia de Estados Unidos. Cuando privitación y costos crecientes no arregló la red electrica, la gente de Puerto Rico tuve que protestar y generar su propía energía para crear un futuro mñas brillante.</p>
+        <h2>Casa Pueblo y “Los Cucubanos”</h2>
+        <p>[Escribe aquí sobre Casa Pueblo, el Dr. Arturo Massol-Deyá, y cómo las primeras casas solares brillaron en la oscuridad después del huracán María como el escarabajo cucubano.]</p>
       </div>
       <div class="image-col">
-        <img src="Images/imagen1.jpg" alt="">
+        <img src="Images/casapueblo.jpg" alt="Casa Pueblo en Adjuntas">
+      </div>
+    </section>
+
+    <!-- 3. Three Stat/Feature Cards -->
+    <section class="cards-section">
+      <h2>El Modelo Solar en Números</h2>
+      <div class="cards-grid">
+        <div class="info-card">
+          <h3>5 Microrredes Comunitarias</h3>
+          <p>[Escribe aquí sobre los 228 kW solares y 1.2 MWh en baterías que dan energía a 150 hogares y 15 negocios del centro a través de ACESA.]</p>
+        </div>
+        <div class="info-card">
+          <h3>Sistema “Cucubano”</h3>
+          <p>[Escribe aquí sobre la unidad residencial típica —6 paneles de 300W, inversor de 5,500W y 4 baterías— priorizando hogares con equipos médicos.]</p>
+        </div>
+        <div class="info-card">
+          <h3>Impacto y Resiliencia</h3>
+          <p>[Escribe aquí sobre las más de 350 toneladas de CO₂ evitadas al año y la sede de Casa Pueblo con 114 paneles y 80 kWh en baterías.]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Split Section 2: Image Left, Text Right -->
+    <section class="split-section">
+      <div class="image-col">
+        <img src="Images/adjuntas-solar.jpg" alt="Paneles solares en Adjuntas">
+      </div>
+      <div class="text-col">
+        <h2>Desafíos y el Futuro</h2>
+        <p>[Escribe aquí sobre los retos reales —techos de madera y zinc, mantenimiento de baterías y presión política— y cómo Adjuntas sirve de ejemplo para todo Puerto Rico.]</p>
       </div>
     </section>
 
   </main>
 
-  <!-- Scroll Animation Script: Black -> White + Rising Yellow Sun -->
-  <script>
-  const heroScroll = document.getElementById('heroScroll');
-  const hero = document.getElementById('hero');
-  const sun = document.getElementById('sun');
-  const mountains = document.getElementById('mountains');
-  const heroTitle = document.getElementById('heroTitle');
-
-  window.addEventListener('scroll', () => {
-    const maxScroll = heroScroll.offsetHeight - window.innerHeight;
-    const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
-
-    // Background: black -> white
-    const bg = Math.round(progress * 255);
-    hero.style.backgroundColor = `rgb(${bg}, ${bg}, ${bg})`;
-
-    // Title text: white -> dark charcoal
-    const text = Math.round(255 - progress * 238);
-    heroTitle.style.color = `rgb(${text}, ${text}, ${text})`;
-
-    // Yellow sun rises from behind the mountains (50vh -> -10vh)
-    const sunY = 50 - (progress * 60);
-    sun.style.transform = `translate(-50%, ${sunY}vh)`;
-
-    // Mountains start dark (0.12) and brighten to full daylight (1.0)
-    const brightness = 0.12 + (progress * 0.88);
-    mountains.style.filter = `brightness(${brightness})`;
-  });
-</script>
-  
 </body>
 </html>
