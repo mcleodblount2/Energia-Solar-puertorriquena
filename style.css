@@ -284,7 +284,22 @@ body {
   color: #374151;
   font-size: 0.98rem;
 }
+.info-card a {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 16px;
+  background-color: #111827;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 6px;
+}
 
+.info-card a:hover {
+  background-color: #ffd000;
+  color: #111827;
+}
 /* =========================
    Mobile Responsive
    ========================= */
@@ -294,3 +309,4 @@ body {
     gap: 24px;
   }
 }
+
