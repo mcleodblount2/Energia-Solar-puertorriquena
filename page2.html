@@ -3,78 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Energía Solar Puertorriqueña</title>
+  <title>Bad Bunny y El Apagón - Energía Solar Puertorriqueña</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Navigation for Multiple Pages -->
+  <!-- Navigation -->
   <nav class="navbar">
-    <a href="index.html" class="active">Casa</a>
-    <a href="page2.html">Bad Bunny</a>
-    <a href="page2.html">Adjuntas</a>
+    <a href="index.html">Casa</a>
+    <a href="page2.html" class="active">Bad Bunny</a>
+    <a href="page3.html">Adjuntas</a>
   </nav>
 
-  <!-- Hero Section with Scroll-Triggered Sunrise -->
-  <div class="hero-scroll" id="heroScroll">
-    <header class="hero" id="hero">
-      <div class="sun" id="sun"></div>
-      <img src="Images/mountains.png" alt="Montañas de Puerto Rico" class="mountains" id="mountains">
-      <h1 class="hero-title" id="heroTitle">Energía Solar Puertorriqueña</h1>
-    </header>
-  </div>
+  <!-- 1. Dark Banner Header -->
+  <header class="page-banner">
+    <h1>Bad Bunny y “El Apagón”</h1>
+    <p>[Escribe aquí una frase corta sobre la música como forma de protesta.]</p>
+  </header>
 
   <!-- Main Content -->
   <main class="content">
 
-    <!-- Brief Editable Section -->
-    <section class="intro-section">
-      <h2>Un Proyecto Sobre Electricidad en Puerto Rico</h2>
-      <p>Con un enfoque en el rol de Bad Bunny y el pueblo de Adjuntas.</p>
-    </section>
-
-    <!-- Row 1: Paragraph Left, Image Right -->
+    <!-- 2. Split Section: Music as Protest -->
     <section class="split-section">
       <div class="text-col">
-        <h2>El Problema</h2>
-        <p>Tras el huracán María en 2017, el acceso a la electricidad en la isla de Puerto Rico se volvió limitado o imposible. Por muchas razones políticas, la isla antes del huracán gano la mayoría de su electricidad del productos petróleo. Cuando el huracán destruyó las plantas de energía y la red electrica, la isla sufrió el mayor apagón en la historia de Estados Unidos. Cuando privitación y costos crecientes no arregló la red electrica, la gente de Puerto Rico tuve que protestar y generar su propía energía para crear un futuro mñas brillante.</p>
+        <h2>La Música Como Resistencia</h2>
+        <p>[Escribe aquí cómo Bad Bunny usó “El Apagón” para denunciar la crisis eléctrica y llevar el tema al mundo.]</p>
       </div>
       <div class="image-col">
-        <img src="Images/imagen1.jpg" alt="">
+        <img src="Images/badbunny.jpg" alt="Bad Bunny">
+      </div>
+    </section>
+
+    <!-- 3. Embedded YouTube Video -->
+    <section class="video-section">
+      <h2>El Apagón — Aquí Vive Gente</h2>
+      <p>[Breve descripción del video musical y el documental de Bianca Graulau.]</p>
+      <div class="video-wrapper">
+        <!-- On YouTube, click Share -> Embed and replace YOUR_VIDEO_ID_HERE -->
+        <iframe
+          src="https://www.youtube.com/embed/YOUR_VIDEO_ID_HERE"
+          title="Bad Bunny - El Apagón - Aquí Vive Gente"
+          frameborder="0"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <!-- 4. Three Resistance Cards -->
+    <section class="cards-section">
+      <h2>Temas Principales del Documental</h2>
+      <div class="cards-grid">
+        <div class="info-card">
+          <h3>LUMA y los Apagones</h3>
+          <p>[Escribe aquí sobre la privatización, las tarifas altas y las protestas contra LUMA.]</p>
+        </div>
+        <div class="info-card">
+          <h3>Ley 22 / Ley 60</h3>
+          <p>[Escribe aquí sobre los incentivos fiscales y el desplazamiento en barrios como Puerta de Tierra.]</p>
+        </div>
+        <div class="info-card">
+          <h3>Playas Públicas</h3>
+          <p>[Escribe aquí sobre las protestas para defender el acceso público a las playas.]</p>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Scroll Animation Script: Black -> White + Rising Yellow Sun -->
-  <script>
-  const heroScroll = document.getElementById('heroScroll');
-  const hero = document.getElementById('hero');
-  const sun = document.getElementById('sun');
-  const mountains = document.getElementById('mountains');
-  const heroTitle = document.getElementById('heroTitle');
-
-  window.addEventListener('scroll', () => {
-    const maxScroll = heroScroll.offsetHeight - window.innerHeight;
-    const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
-
-    // Background: black -> white
-    const bg = Math.round(progress * 255);
-    hero.style.backgroundColor = `rgb(${bg}, ${bg}, ${bg})`;
-
-    // Title text: white -> dark charcoal
-    const text = Math.round(255 - progress * 238);
-    heroTitle.style.color = `rgb(${text}, ${text}, ${text})`;
-
-    // Yellow sun rises from behind the mountains (50vh -> -10vh)
-    const sunY = 50 - (progress * 60);
-    sun.style.transform = `translate(-50%, ${sunY}vh)`;
-
-    // Mountains start dark (0.12) and brighten to full daylight (1.0)
-    const brightness = 0.12 + (progress * 0.88);
-    mountains.style.filter = `brightness(${brightness})`;
-  });
-</script>
-  
 </body>
 </html>
