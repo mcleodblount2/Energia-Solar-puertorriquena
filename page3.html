@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Energía Solar Puertorriqueña</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation for Multiple Pages -->
+  <nav class="navbar">
+    <a href="index.html" class="active">Casa</a>
+    <a href="page2.html">Bad Bunny</a>
+    <a href="page2.html">Adjuntas</a>
+  </nav>
+
+  <!-- Hero Section with Scroll-Triggered Sunrise -->
+  <div class="hero-scroll" id="heroScroll">
+    <header class="hero" id="hero">
+      <div class="sun" id="sun"></div>
+      <img src="Images/mountains.png" alt="Montañas de Puerto Rico" class="mountains" id="mountains">
+      <h1 class="hero-title" id="heroTitle">Energía Solar Puertorriqueña</h1>
+    </header>
+  </div>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- Brief Editable Section -->
+    <section class="intro-section">
+      <h2>Un Proyecto Sobre Electricidad en Puerto Rico</h2>
+      <p>Con un enfoque en el rol de Bad Bunny y el pueblo de Adjuntas.</p>
+    </section>
+
+    <!-- Row 1: Paragraph Left, Image Right -->
+    <section class="split-section">
+      <div class="text-col">
+        <h2>El Problema</h2>
+        <p>Tras el huracán María en 2017, el acceso a la electricidad en la isla de Puerto Rico se volvió limitado o imposible. Por muchas razones políticas, la isla antes del huracán gano la mayoría de su electricidad del productos petróleo. Cuando el huracán destruyó las plantas de energía y la red electrica, la isla sufrió el mayor apagón en la historia de Estados Unidos. Cuando privitación y costos crecientes no arregló la red electrica, la gente de Puerto Rico tuve que protestar y generar su propía energía para crear un futuro mñas brillante.</p>
+      </div>
+      <div class="image-col">
+        <img src="Images/imagen1.jpg" alt="">
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Scroll Animation Script: Black -> White + Rising Yellow Sun -->
+  <script>
+  const heroScroll = document.getElementById('heroScroll');
+  const hero = document.getElementById('hero');
+  const sun = document.getElementById('sun');
+  const mountains = document.getElementById('mountains');
+  const heroTitle = document.getElementById('heroTitle');
+
+  window.addEventListener('scroll', () => {
+    const maxScroll = heroScroll.offsetHeight - window.innerHeight;
+    const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+
+    // Background: black -> white
+    const bg = Math.round(progress * 255);
+    hero.style.backgroundColor = `rgb(${bg}, ${bg}, ${bg})`;
+
+    // Title text: white -> dark charcoal
+    const text = Math.round(255 - progress * 238);
+    heroTitle.style.color = `rgb(${text}, ${text}, ${text})`;
+
+    // Yellow sun rises from behind the mountains (50vh -> -10vh)
+    const sunY = 50 - (progress * 60);
+    sun.style.transform = `translate(-50%, ${sunY}vh)`;
+
+    // Mountains start dark (0.12) and brighten to full daylight (1.0)
+    const brightness = 0.12 + (progress * 0.88);
+    mountains.style.filter = `brightness(${brightness})`;
+  });
+</script>
+  
+</body>
+</html>
