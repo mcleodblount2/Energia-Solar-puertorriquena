@@ -180,3 +180,92 @@ body {
     gap: 24px;
   }
 }
+
+/* Page 2 Dark Banner */
+.page-banner {
+  background-color: #000000;
+  color: #ffffff;
+  text-align: center;
+  padding: 130px 24px 70px;
+}
+
+.page-banner h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.page-banner p {
+  color: #d1d5db;
+  max-width: 650px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+
+/* Video Section */
+.video-section {
+  margin: 56px 0;
+  text-align: center;
+}
+
+.video-section h2,
+.cards-section h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.8rem;
+  color: #111827;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.video-section p {
+  color: #4b5563;
+  margin-bottom: 24px;
+}
+
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 3 Resistance Cards */
+.cards-section {
+  margin-top: 56px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.info-card {
+  background-color: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.info-card h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.25rem;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.info-card p {
+  color: #374151;
+  font-size: 0.98rem;
+}
